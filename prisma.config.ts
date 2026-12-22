@@ -11,6 +11,10 @@ export default defineConfig({
   datasource: {
     // Perintah migrasi (migrate deploy) memakai koneksi direct (tanpa -pooler).
     // Di lokal DIRECT_URL boleh kosong, otomatis memakai DATABASE_URL.
-    url: process.env["DIRECT_URL"] ?? process.env["DATABASE_URL"],
+    // DATABASE_URL_UNPOOLED diisi otomatis oleh integrasi Neon di Vercel.
+    url:
+      process.env["DIRECT_URL"] ??
+      process.env["DATABASE_URL_UNPOOLED"] ??
+      process.env["DATABASE_URL"],
   },
 });
